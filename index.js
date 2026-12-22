@@ -1,7 +1,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import mongoose from "mongoose";
-import cors from "cors"
+import cors from "cors";
 
 import userRouter from "./routes/userRouter.js";
 import jwt from "jsonwebtoken";
@@ -10,7 +10,7 @@ import dotenv from "dotenv";
 import productRouter from "./routes/productRouter.js";
 import orderRouter from "./routes/orderRouter.js";
 import cartRouter from "./routes/cartRouter.js";
-import contactRouter from "./routes/contactRouter.js"
+import contactRouter from "./routes/contactRouter.js";
 
 dotenv.config();
 
@@ -32,15 +32,17 @@ app.use(bodyParser.json());
 
 app.use((req, res, next) => {
   const token = req.header("Authorization")?.replace("Bearer ", "");
-  console.log(token);
 
-  if (token != null) {
-    jwt.verify(token, process.env.SECRET, (error,decoded) => {
-      if (!error) {
-        console.log(decoded);
-        req.user = decoded;
-      }
-    });
+  req.user = null;
+
+  if (!token) {
+    return next();
+  }
+
+  try {
+    req.user = jwt.verify(token, process.env.SECRET);
+  } catch (error) {
+    req.user = null;
   }
 
   next();
