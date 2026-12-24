@@ -5,6 +5,7 @@ import {
   deleteProduct,
   getProduct,
   getProductById,
+  getLatestProducts,
   searchProducts,
   updateProduct
 } from "../controller/productController.js";
@@ -15,7 +16,7 @@ import {
 
 import { isAdmin } from "../controller/userController.js";
 
-import upload from "../middleware/upload.js";
+import upload from "../middware/upload.js";
 
 const productRouter = express.Router();
 
@@ -41,6 +42,7 @@ productRouter.post(
 // Product routes
 productRouter.post("/", createProduct);
 productRouter.get("/", getProduct);
+productRouter.get("/latest", getLatestProducts);
 productRouter.get("/search/:query", searchProducts);
 productRouter.get("/:productId", getProductById);
 productRouter.delete("/:productId", deleteProduct);
