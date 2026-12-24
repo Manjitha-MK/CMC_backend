@@ -110,3 +110,19 @@ export async function searchProducts(req, res) {
     });
   }
 }
+
+export async function getLatestProducts(req, res) {
+  try {
+    const products = await Product.find({})
+      .sort({ createdAt: -1 })
+      .limit(6);
+
+    res.json({
+      products,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch latest products",
+    });
+  }
+}
